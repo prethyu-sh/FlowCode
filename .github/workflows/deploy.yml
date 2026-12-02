@@ -48,9 +48,7 @@ jobs:
         run: npm run test
 
       - name: Run Python tests
-        # Phase 0 has no Python tests yet (exit code 5 = no tests collected).
-        # This must be made strict again in Phase 1.
-        run: pytest || [ $? -eq 5 ]
+        run: pytest
 
       - name: Build
         run: npm run build

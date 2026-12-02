@@ -1,0 +1,253 @@
+{
+  "ok": true,
+  "graphs": [
+    {
+      "id": "main",
+      "kind": "main",
+      "title": "Main program",
+      "nodes": [
+        {
+          "id": "n1",
+          "type": "start",
+          "label": "Start",
+          "fullText": "Start",
+          "line": null
+        },
+        {
+          "id": "n2",
+          "type": "process",
+          "label": "Set numbers to [1, 3, 5, 7, 9, 11]",
+          "fullText": "Set numbers to [1, 3, 5, 7, 9, 11]",
+          "line": 1
+        },
+        {
+          "id": "n3",
+          "type": "io",
+          "label": "Read input into target (whole number)",
+          "fullText": "Read input into target (whole number)",
+          "line": 2
+        },
+        {
+          "id": "n4",
+          "type": "process",
+          "label": "Set low to 0",
+          "fullText": "Set low to 0",
+          "line": 3
+        },
+        {
+          "id": "n5",
+          "type": "process",
+          "label": "Set high to len(numbers) - 1",
+          "fullText": "Set high to len(numbers) - 1",
+          "line": 4
+        },
+        {
+          "id": "n6",
+          "type": "process",
+          "label": "Set found to -1",
+          "fullText": "Set found to -1",
+          "line": 5
+        },
+        {
+          "id": "n7",
+          "type": "decision",
+          "label": "low <= high?",
+          "fullText": "low <= high?",
+          "line": 6
+        },
+        {
+          "id": "n8",
+          "type": "process",
+          "label": "Set mid to (low + high) // 2",
+          "fullText": "Set mid to (low + high) // 2",
+          "line": 7
+        },
+        {
+          "id": "n9",
+          "type": "decision",
+          "label": "numbers[mid] == target?",
+          "fullText": "numbers[mid] == target?",
+          "line": 8
+        },
+        {
+          "id": "n10",
+          "type": "process",
+          "label": "Set found to mid",
+          "fullText": "Set found to mid",
+          "line": 9
+        },
+        {
+          "id": "n11",
+          "type": "process",
+          "label": "Break out of the loop",
+          "fullText": "Break out of the loop",
+          "line": 10
+        },
+        {
+          "id": "n12",
+          "type": "decision",
+          "label": "numbers[mid] < target?",
+          "fullText": "numbers[mid] < target?",
+          "line": 11
+        },
+        {
+          "id": "n13",
+          "type": "process",
+          "label": "Set low to mid + 1",
+          "fullText": "Set low to mid + 1",
+          "line": 12
+        },
+        {
+          "id": "n14",
+          "type": "process",
+          "label": "Set high to mid - 1",
+          "fullText": "Set high to mid - 1",
+          "line": 14
+        },
+        {
+          "id": "n15",
+          "type": "io",
+          "label": "Print \"Found at index\", found",
+          "fullText": "Print \"Found at index\", found",
+          "line": 15
+        },
+        {
+          "id": "n16",
+          "type": "end",
+          "label": "End",
+          "fullText": "End",
+          "line": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "n1",
+          "target": "n2",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e2",
+          "source": "n2",
+          "target": "n3",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e3",
+          "source": "n3",
+          "target": "n4",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e4",
+          "source": "n4",
+          "target": "n5",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e5",
+          "source": "n5",
+          "target": "n6",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e6",
+          "source": "n6",
+          "target": "n7",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e7",
+          "source": "n7",
+          "target": "n8",
+          "label": "Yes",
+          "kind": "normal"
+        },
+        {
+          "id": "e8",
+          "source": "n8",
+          "target": "n9",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e9",
+          "source": "n9",
+          "target": "n10",
+          "label": "Yes",
+          "kind": "normal"
+        },
+        {
+          "id": "e10",
+          "source": "n10",
+          "target": "n11",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e11",
+          "source": "n9",
+          "target": "n12",
+          "label": "No",
+          "kind": "normal"
+        },
+        {
+          "id": "e12",
+          "source": "n12",
+          "target": "n13",
+          "label": "Yes",
+          "kind": "normal"
+        },
+        {
+          "id": "e13",
+          "source": "n12",
+          "target": "n14",
+          "label": "No",
+          "kind": "normal"
+        },
+        {
+          "id": "e14",
+          "source": "n13",
+          "target": "n7",
+          "label": "",
+          "kind": "back"
+        },
+        {
+          "id": "e15",
+          "source": "n14",
+          "target": "n7",
+          "label": "",
+          "kind": "back"
+        },
+        {
+          "id": "e16",
+          "source": "n7",
+          "target": "n15",
+          "label": "No",
+          "kind": "normal"
+        },
+        {
+          "id": "e17",
+          "source": "n11",
+          "target": "n15",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e18",
+          "source": "n15",
+          "target": "n16",
+          "label": "",
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "hasUnsupported": false
+}

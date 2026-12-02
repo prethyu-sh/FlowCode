@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "graphs": [
+    {
+      "id": "main",
+      "kind": "main",
+      "title": "Main program",
+      "nodes": [
+        {
+          "id": "n1",
+          "type": "start",
+          "label": "Start",
+          "fullText": "Start",
+          "line": null
+        },
+        {
+          "id": "n2",
+          "type": "process",
+          "label": "Set count to 5",
+          "fullText": "Set count to 5",
+          "line": 1
+        },
+        {
+          "id": "n3",
+          "type": "decision",
+          "label": "count > 0?",
+          "fullText": "count > 0?",
+          "line": 2
+        },
+        {
+          "id": "n4",
+          "type": "io",
+          "label": "Print count",
+          "fullText": "Print count",
+          "line": 3
+        },
+        {
+          "id": "n5",
+          "type": "process",
+          "label": "Subtract 1 from count",
+          "fullText": "Subtract 1 from count",
+          "line": 4
+        },
+        {
+          "id": "n6",
+          "type": "io",
+          "label": "Print \"Liftoff!\"",
+          "fullText": "Print \"Liftoff!\"",
+          "line": 5
+        },
+        {
+          "id": "n7",
+          "type": "end",
+          "label": "End",
+          "fullText": "End",
+          "line": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "n1",
+          "target": "n2",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e2",
+          "source": "n2",
+          "target": "n3",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e3",
+          "source": "n3",
+          "target": "n4",
+          "label": "Yes",
+          "kind": "normal"
+        },
+        {
+          "id": "e4",
+          "source": "n4",
+          "target": "n5",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e5",
+          "source": "n5",
+          "target": "n3",
+          "label": "",
+          "kind": "back"
+        },
+        {
+          "id": "e6",
+          "source": "n3",
+          "target": "n6",
+          "label": "No",
+          "kind": "normal"
+        },
+        {
+          "id": "e7",
+          "source": "n6",
+          "target": "n7",
+          "label": "",
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "hasUnsupported": false
+}

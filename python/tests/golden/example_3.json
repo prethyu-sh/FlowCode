@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "graphs": [
+    {
+      "id": "main",
+      "kind": "main",
+      "title": "Main program",
+      "nodes": [
+        {
+          "id": "n1",
+          "type": "start",
+          "label": "Start",
+          "fullText": "Start",
+          "line": null
+        },
+        {
+          "id": "n2",
+          "type": "io",
+          "label": "Read input into n (whole number)",
+          "fullText": "Read input into n (whole number)",
+          "line": 1
+        },
+        {
+          "id": "n3",
+          "type": "process",
+          "label": "Set result to 1",
+          "fullText": "Set result to 1",
+          "line": 2
+        },
+        {
+          "id": "n4",
+          "type": "decision",
+          "label": "n > 1?",
+          "fullText": "n > 1?",
+          "line": 3
+        },
+        {
+          "id": "n5",
+          "type": "process",
+          "label": "Multiply result by n",
+          "fullText": "Multiply result by n",
+          "line": 4
+        },
+        {
+          "id": "n6",
+          "type": "process",
+          "label": "Subtract 1 from n",
+          "fullText": "Subtract 1 from n",
+          "line": 5
+        },
+        {
+          "id": "n7",
+          "type": "io",
+          "label": "Print \"Factorial is\", result",
+          "fullText": "Print \"Factorial is\", result",
+          "line": 6
+        },
+        {
+          "id": "n8",
+          "type": "end",
+          "label": "End",
+          "fullText": "End",
+          "line": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "n1",
+          "target": "n2",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e2",
+          "source": "n2",
+          "target": "n3",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e3",
+          "source": "n3",
+          "target": "n4",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e4",
+          "source": "n4",
+          "target": "n5",
+          "label": "Yes",
+          "kind": "normal"
+        },
+        {
+          "id": "e5",
+          "source": "n5",
+          "target": "n6",
+          "label": "",
+          "kind": "normal"
+        },
+        {
+          "id": "e6",
+          "source": "n6",
+          "target": "n4",
+          "label": "",
+          "kind": "back"
+        },
+        {
+          "id": "e7",
+          "source": "n4",
+          "target": "n7",
+          "label": "No",
+          "kind": "normal"
+        },
+        {
+          "id": "e8",
+          "source": "n7",
+          "target": "n8",
+          "label": "",
+          "kind": "normal"
+        }
+      ]
+    }
+  ],
+  "hasUnsupported": false
+}

@@ -1,2 +1,5 @@
-// Custom React Flow edge components (Phase 2+).
-export {};
+import { ElkEdge } from './ElkEdge';
+
+export const edgeTypes = {
+  elk: ElkEdge,
+};

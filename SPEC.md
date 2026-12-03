@@ -47,7 +47,7 @@ It supports the Python that B.Tech students actually write: functions, recursion
 | Styling | Plain CSS with CSS variables (`src/styles/`). No Tailwind, no UI kit |
 | Code editor | CodeMirror 6 via `@uiw/react-codemirror` + `@codemirror/lang-python` |
 | Diagram rendering (all views) | `@xyflow/react` (React Flow) with custom node/edge components |
-| Auto layout | `@dagrejs/dagre`. Flowchart and Data flow views: top-to-bottom (`TB`). Classes view: bottom-to-top (`BT`, parents above children) |
+| Auto layout | `elkjs` (layered). Flowchart and Data flow views: top-to-bottom (`DOWN`). Classes view: bottom-to-top (`UP`, parents above children) |
 | Python runtime | Pyodide (npm package `pyodide`) inside a **Web Worker**. The chosen Pyodide version **must run Python 3.11 or newer** (code uses `co_qualname`, `ast.unparse`, `match`) |
 | Pyodide assets | Loaded from the jsDelivr CDN; the CDN version in the URL **must equal** the installed npm `pyodide` version. Pin exact versions in `package.json` (no `^`) |
 | Analysis code | A pure-Python **package** `python/flowchart_engine/` using only the standard library. No pip packages |
@@ -138,7 +138,7 @@ flowchart-maker/
 │   │   ├── VariablesPanel.tsx
 │   │   ├── OutputPanel.tsx
 │   │   └── Banner.tsx
-│   ├── layout/dagreLayout.ts
+│   ├── layout/elkLayout.ts
 │   ├── export/exportPng.ts
 │   └── styles/
 └── tests/                       # Vitest tests
@@ -484,7 +484,7 @@ Rules:
 
 ### 9.4 Flowchart view
 - React Flow with `nodesDraggable={false}`, `nodesConnectable={false}`, zoom/pan enabled, min zoom 0.2, max zoom 2, no minimap, zoom controls bottom-left. Call `fitView` whenever a different graph is shown or the graph changes.
-- Dagre layout: `rankdir: "TB"`, `nodesep: 50`, `ranksep: 60`, `marginx/marginy: 20`.
+- ELK layered layout: `elk.direction: "DOWN"`, orthogonal edge routing, fixed-side ports, node spacing 50, layer spacing 60, edge-to-edge spacing 14, edge-to-node spacing 20, model order preserved.
 - Node sizes (px): start/end 120×44; process 220×56; io 220×56; decision 220×100; try 110×40; raise 220×56; unsupported 220×56. Text centered, wraps to 2 lines (3 for decision), font 14px.
 - Shapes and colors:
 
@@ -500,13 +500,13 @@ Rules:
 | unsupported | Rectangle, dashed border | `#e5e7eb` | `#6b7280` |
 
   Draw shapes with inline SVG inside each custom node (diamond and parallelogram via `polygon`).
-- Handles: every node has `top` (target) and `bottom` (source); decisions, try, and raise nodes also have a `right` source handle; every node also has a `left` source handle and a `left` target handle.
+- Handles: every node has `north`, `south`, `east`, and `west` handles matching ELK's fixed-side ports.
 - Edge routing:
-  - Normal edge: source `bottom` → target `top`.
-  - Decision `Yes` edge: source `bottom`. Decision `No` edge: source `right`. Both go to the target's `top`.
-  - `back` edge: source `left` of the source node → target `left` of the loop header.
-  - `error` edge: dashed red (`#dc2626`), source `right` of the source node → target `top`, label `Error` or `Uncaught error` (13px, white pill background).
-  - Edge type `smoothstep`, arrow at the end; `Yes`/`No` labels bold 13px with white pill background. Edges are drawn **behind** nodes.
+  - Normal edge: source `south` → target `north`.
+  - Decision `Yes` edge: source `south`. Decision `No` edge: source `east`. Both go to the target's `north`.
+  - `back` edge: source `west` of the source node → target `west` of the loop header.
+  - `error` edge: dashed red (`#dc2626`), source `east` of the source node → target `north`, label `Error` or `Uncaught error` (13px, white pill background, placed on the longest segment).
+  - Custom edge drawn from ELK's orthogonal route points with 8px rounded corners and an arrowhead at the end; `Yes`/`No` labels bold 13px with white pill background, placed on the first segment ~16px outside the decision border. Edges are drawn **behind** nodes.
 - Acceptance rule for edges: in examples 1–8 no edge may pass through a node box; in examples 9–15 every node's text must remain fully readable.
 - **Step states** (during step-through): active node = 4px red border `#ef4444` plus soft red glow; visited node = 8% black overlay; unvisited = normal. **Active edge**: any edge from the previous step's node to the current node (same graph) is drawn red `#ef4444`, 3px (for `error` edges stays dashed).
 - **Follow active node:** when stepping, if the active node is not fully inside the viewport, pan to center it (React Flow `setCenter`, 300 ms, keep current zoom).
